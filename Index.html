@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Power BI: Análise de Conformidade Estática</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. SETUP GERAL */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f0f4f8; /* Fundo cinza claro */
+            color: #475569;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .guide-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* 2. CABEÇALHO E SEÇÕES */
+        header {
+            padding: 50px 60px;
+            text-align: center;
+            background-color: #4f46e5;
+            color: #ffffff;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            margin: 0;
+        }
+
+        header .subtitle {
+            font-size: 22px;
+            opacity: 0.9;
+            margin: 10px 0 0 0;
+        }
+
+        section {
+            padding: 40px 60px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            color: #1e293b;
+            margin: 0 0 30px 0;
+            border-bottom: 2px solid #4f46e5;
+            padding-bottom: 10px;
+        }
+
+        section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            color: #334155;
+            margin: 30px 0 15px 0;
+        }
+        
+        p, li {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+        
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.9em;
+        }
+
+        /* 3. LAYOUTS DE CONTEÚDO */
+
+        /* Layout em Duas Colunas (Tiled) */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .two-column > div {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+        }
+        .two-column h3 {
+            font-size: 22px;
+            color: #4f46e5;
+            margin: 0 0 15px 0;
+        }
+
+        /* Layout em Tiles (para ícones) */
+        .tiled-content {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+        }
+        .tile {
+            flex: 1;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            text-align: center;
+        }
+        .tile .icon {
+            color: #4f46e5;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .tile h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            color: #1e293b;
+            margin: 0 0 10px 0;
+        }
+        .tile p {
+            font-size: 15px;
+        }
+        
+        /* Layout de Imagem e Texto */
+        .image-text-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .image-text-layout .image-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .image-text-layout img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Layout para Fórmulas DAX (Quote) */
+        .dax-formula {
+            text-align: left;
+            width: 100%;
+            margin: 20px 0;
+        }
+        .dax-formula blockquote {
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 0 0 15px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 5px solid #4f46e5;
+            white-space: pre-wrap; /* Mantém a formatação */
+        }
+        .dax-formula cite {
+            font-size: 16px;
+            font-style: normal;
+        }
+
+        /* Layout para Lista de Itens (Bullet Points) */
+        .bullet-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .bullet-list li {
+            padding-left: 40px;
+            position: relative;
+        }
+        .bullet-list i {
+            color: #4f46e5;
+            font-size: 20px;
+            left: 0;
+            position: absolute;
+            top: 5px;
+            text-align: center;
+            width: 20px;
+        }
+
+        /* Conclusão */
+        .conclusion {
+            background-color: #f8fafc;
+            text-align: center;
+        }
+        
+        /* Alerta */
+        .alert-warning {
+             border-left-color: #f59e0b;
+             margin-top: 30px;
+        }
+        .alert-warning blockquote {
+            background-color: #fffbeb;
+        }
+
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .guide-container {
+                margin: 0;
+                border-radius: 0;
+            }
+            section {
+                padding: 30px 20px;
+            }
+            header {
+                padding: 40px 20px;
+            }
+            .two-column, .tiled-content, .image-text-layout {
+                grid-template-columns: 1fr;
+            }
+            .image-text-layout .image-wrapper {
+                /* Inverte a ordem no mobile, se desejado */
+                order: -1; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="guide-container">
+
+        <header>
+            <h1>Guia do Power BI e Análise de Conformidade Estática</h1>
+            <p class="subtitle">Passo a passo da construção da Página 2, da importação à publicação.</p>
+        </header>
+
+        <section>
+            <h2>O Objetivo</h2>
+            <p>Visualizar a análise de conformidade já pronta, carregando os dados da aba <code>'Análise_Lista de Ativos 01'</code> para criar um relatório estático e detalhado, passo a passo.</p>
+        </section>
+
+        <section>
+            <h2>Etapa 1: Importação e Limpeza (Power Query)</h2>
+            <p>O primeiro passo foi trazer os dados da aba de análise para dentro do Power BI e garantir que eles estivessem limpos e prontos para uso.</p>
+
+            <h3>1.1 - Adicionando os Dados</h3>
+            <ul class="bullet-list">
+                <li><i class="fa-solid fa-desktop"></i>Abri o Power BI Desktop e, na guia <code>Página Inicial</code>, cliquei em <strong><code>Transformar Dados</code></strong>. Isso abriu o Editor do Power Query.</li>
+                <li><i class="fa-solid fa-file-excel"></i>Dentro do Power Query, cliquei em <strong><code>Nova Fonte</code></strong> na faixa de opções e selecionei <strong><code>Excel</code></strong>.</li>
+                <li><i class="fa-solid fa-folder-open"></i>Naveguei até o arquivo da planilha, selecionei-o e cliquei em "Abrir".</li>
+                <li><i class="fa-solid fa-list-check"></i>Na janela "Navegador" que apareceu, marquei a caixa de seleção da aba <strong><code>Análise_Lista de Ativos 01</code></strong> e cliquei em <code>OK</code>.</li>
+            </ul>
+
+            <h3>1.2 - Tratamento e Limpeza dos Dados</h3>
+            <p>A nova consulta apareceu no editor, mas precisava de alguns ajustes:</p>
+            <div class="tiled-content" style="margin-top: 20px;">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-file-arrow-up"></i></div>
+                    <h4>1. Promover Cabeçalhos</h4>
+                    <p>A primeira linha era o cabeçalho. Cliquei em <strong><code>Usar a Primeira Linha como Cabeçalho</code></strong> na guia <code>Página Inicial</code>.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-eraser"></i></div>
+                    <h4>2. Corrigir Erros</h4>
+                    <p>Notei que a coluna 'Descrição' tinha erros <code>#VALUE!</code>. Cliquei com o botão direito no cabeçalho dela e selecionei <strong><code>Substituir Erros</code></strong>.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-check"></i></div>
+                    <h4>3. Finalizar Limpeza</h4>
+                    <p>Deixei o campo 'Valor' em branco (para <code>null</code>) e cliquei <code>OK</code>. Os erros desapareceram.</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">1.3 - Organização e Carga</h3>
+            <ul class="bullet-list">
+                <li><i class="fa-solid fa-pen-to-square"></i>Para manter o projeto organizado, no painel "Configurações de Consulta" à direita, renomeei a consulta de <code>Análise_Lista de Ativos 01</code> para <strong><code>Relatorio_Analise_Pronta</code></strong>.</li>
+                <li><i class="fa-solid fa-floppy-disk"></i>Com os dados limpos e renomeados, cliquei em <strong><code>Fechar e Aplicar</code></strong> no canto superior esquerdo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Etapa 2: Modelagem dos Dados</h2>
+            <div class="image-text-layout">
+                <div class="image-wrapper">
+                    <!-- Placeholder para uma imagem de modelo de dados -->
+                    <img src="https://placehold.co/400x300/e0e7ff/4f46e5?text=Modelo+de+Dados" alt="Ilustração do modelo de dados">
+                </div>
+                <div>
+                    <h3>Estratégia: Tabela "Solta"</h3>
+                    <p>Com os dados carregados, cliquei no ícone de <strong>'Modelo'</strong> (o terceiro na barra esquerda) para verificar os relacionamentos.</p>
+                    <p>Posicionei a nova tabela <code>'Relatorio_Analise_Pronta'</code> no canvas e tomei uma decisão importante: <strong>não criar relacionamentos</strong> com as outras tabelas (<code>Dim_Ativos_Escopo</code> ou <code>Fact_Ativos_Modelo</code>).</p>
+                    <p>Essa tabela funciona como um relatório independente e estático, e não deve ser filtrada pelas outras.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Etapa 3: Criação das Medidas DAX</h2>
+            <p>Com o modelo pronto, fui para a visão de <strong>'Relatório'</strong> (o primeiro ícone à esquerda) para criar as fórmulas de cálculo (DAX).</p>
+
+            <h3>3.1 - Criando a Tabela de Medidas</h3>
+            <p>Para manter todas as minhas medidas organizadas em um só lugar, criei uma tabela virtual:</p>
+            <ul class="bullet-list">
+                <li><i class="fa-solid fa-table"></i>Na guia <code>Página Inicial</code>, cliquei em <strong><code>Inserir Dados</code></strong>.</li>
+                <li><i class="fa-solid fa-i-cursor"></i>Na janela que abriu, nomeei a tabela como <strong><code>_Medidas</code></strong> e cliquei em <code>Carregar</code>.</li>
+            </ul>
+
+            <h3>3.2 - Medidas de Cálculo</h3>
+            <p>Com a tabela <code>_Medidas</code> selecionada no painel 'Dados' à direita, cliquei com o botão direito e selecionei <code>Nova Medida</code> para cada fórmula:</p>
+
+            <div class="dax-formula">
+                <h3>Medida Base (Total de Itens)</h3>
+                <blockquote>Qtd. Total de Itens (Análise) = 
+COUNTROWS('Relatorio_Analise_Pronta')
+                </blockquote>
+                <cite><strong>Objetivo:</strong> Contar o número total de linhas (itens) na tabela de análise.</cite>
+            </div>
+
+            <div class="dax-formula">
+                <h3>Medida de Filtro (Itens Faltantes)</h3>
+                <blockquote>Qtd. Itens Faltantes (Excel) = 
+CALCULATE(
+    COUNTROWS('Relatorio_Analise_Pronta'),
+    'Relatorio_Analise_Pronta'[Presente no Modelo Federado] = "Não"
+)
+                </blockquote>
+                <cite><strong>Objetivo:</strong> Usar <code>CALCULATE</code> para filtrar e contar especificamente os itens marcados como "Não".</cite>
+            </div>
+        </section>
+
+        <section>
+            <h2>Etapa 4: Visuais (KPIs e Status)</h2>
+            <p>Criei uma nova página no relatório (clicando no '+' na parte inferior) e a nomeei como 'Análise Estática'. Comecei a montar o dashboard.</p>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Cartões de Destaque (KPIs)</h3>
+                    <p>Usei o visual <strong>'Cartão'</strong> (do painel 'Visualizações') para os números principais. Criei dois cartões:</p>
+                    <ul class="bullet-list">
+                        <li><i class="fa-solid fa-hashtag"></i>Um para a medida <code>[Qtd. Total de Itens (Análise)]</code>.</li>
+                        <li><i class="fa-solid fa-circle-exclamation"></i>Outro para a medida <code>[Qtd. Itens Faltantes (Excel)]</code>.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Gráfico de Status (Donut)</h3>
+                    <p>Usei o visual <strong>'Gráfico de Rosca'</strong> para ver a proporção do status:</p>
+                    <ul class="bullet-list">
+                        <li><i class="fa-solid fa-palette"></i><strong>Legenda:</strong> Arrastei <code>[Presente no Modelo Federado]</code>.</li>
+                        <li><i class="fa-solid fa-calculator"></i><strong>Valores:</strong> Arrastei <code>[Ativo]</code> e mudei a agregação para <strong><code>Contagem</code></strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Etapa 5: Visual Principal (Análise por Área)</h2>
+            <p>O requisito principal era entender a distribuição de itens por área. Escolhi um <strong>'Gráfico de Barras Empilhadas'</strong> (horizontal) para melhor visualização dos nomes das áreas. A configuração deste gráfico é a chave para a análise de conformidade por área:</p>
+            
+            <div class="bullet-list" style="margin-top: 30px;">
+                <ul>
+                    <li><i class="fa-solid fa-chart-bar"></i><strong>Eixo Y:</strong> Arrastei a coluna <code>[Área]</code>. Isso define uma barra para cada área.</li>
+                    <li><i class="fa-solid fa-chart-simple"></i><strong>Eixo X:</strong> Arrastei a coluna <code>[Ativo]</code> e mudei sua agregação (no menu de contexto) para <strong><code>Contagem</code></strong>. Isso define o tamanho da barra.</li>
+                    <li><i class="fa-solid fa-palette"></i><strong>Legenda:</strong> Arrastei a coluna <code>[Presente no Modelo Federado]</code>. Esta foi a etapa final, que divide cada barra de Área nas cores de status ("Sim" vs "Não").</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Etapa 6: Publicando na Web</h2>
+            <p>Com o relatório finalizado no Power BI Desktop, o passo final foi publicá-lo no Power BI Service (online) para poder compartilhar.</p>
+            
+            <h3>6.1 - Publicando do Desktop</h3>
+            <div class="bullet-list" style="margin-top: 30px;">
+                <ul>
+                    <li><i class="fa-solid fa-cloud-arrow-up"></i><strong>Publicar:</strong> Na guia <code>Página Inicial</code> do Power BI Desktop, cliquei no botão <strong><code>Publicar</code></strong>.</li>
+                    <li><i class="fa-solid fa-folder-tree"></i><strong>Escolher Destino:</strong> Selecionei um "Workspace" (Área de Trabalho) de destino na minha conta do Power BI Service (Ex: "Meu Workspace").</li>
+                    <li><i class="fa-solid fa-spinner"></i><strong>Aguardar Upload:</strong> Esperei o processo de upload ser concluído.</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 30px;">6.2 - Gerando o Link Público (Power BI Service)</h3>
+            <p>Após o upload, abri o relatório diretamente no navegador (app.powerbi.com) para gerar o link de compartilhamento público.</p>
+            
+            <div class="tiled-content" style="margin-top: 20px;">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <h4>1. Abrir Relatório</h4>
+                    <p>No Workspace de destino, cliquei para abrir o relatório recém-publicado.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-share-nodes"></i></div>
+                    <h4>2. Inserir Relatório</h4>
+                    <p>Com o relatório aberto, cliquei em <code>Arquivo</code> > <code>Inserir relatório</code> > <strong><code>Publicar na Web (público)</code></strong>.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-link"></i></div>
+                    <h4>3. Criar e Copiar</h4>
+                    <p>Confirmei os avisos de segurança (sobre dados públicos) e o Power BI gerou um link. Copiei este link para compartilhar.</p>
+                </div>
+            </div>
+
+            <div class="dax-formula alert-warning">
+                <blockquote>
+                    <strong>Atenção:</strong> O método 'Publicar na Web (público)' torna o relatório visível para <strong>qualquer pessoa na internet</strong>. Não deve ser usado para dados confidenciais ou internos da empresa.
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="conclusion">
+            <h2>Processo Concluído</h2>
+            <p>O resultado é um dashboard claro na Página 2 que reporta visualmente os status de uma análise pré-validada, permitindo filtros por área e status, e agora está pronto para ser compartilhado.</p>
+        </section>
+
+    </div>
+
+</body>
+</html>
